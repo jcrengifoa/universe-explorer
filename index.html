@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universe — an interactive journey</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <canvas id="app"></canvas>
+
+  <div id="vignette"></div>
+
+  <header id="title">
+    <h1>UNIVERSE</h1>
+    <p>an interactive journey across space</p>
+  </header>
+
+  <div id="hint">Scroll to zoom &middot; hold &amp; drag to look around &middot; click a world to visit it</div>
+
+  <div id="labels"></div>
+
+  <aside id="panel">
+    <header id="panel-head">
+      <h2>Configuration</h2>
+      <button id="panel-toggle" title="Toggle panel">▣</button>
+    </header>
+    <div id="panel-body">
+      <button id="btn-journey" class="btn gold">▶ Start guided journey</button>
+
+      <div class="field">
+        <label for="focus-select">Camera target</label>
+        <select id="focus-select"></select>
+      </div>
+
+      <div class="field">
+        <div class="toggle"><span>Orbits</span><span class="switch"><input type="checkbox" id="t-orbits" checked><span class="track"></span></span></div>
+        <div class="toggle"><span>Labels</span><span class="switch"><input type="checkbox" id="t-labels" checked><span class="track"></span></span></div>
+        <div class="toggle"><span>Starfield</span><span class="switch"><input type="checkbox" id="t-stars" checked><span class="track"></span></span></div>
+        <div class="toggle"><span>Milky Way</span><span class="switch"><input type="checkbox" id="t-galaxy" checked><span class="track"></span></span></div>
+        <div class="toggle"><span>Nebulae</span><span class="switch"><input type="checkbox" id="t-nebula" checked><span class="track"></span></span></div>
+        <div class="toggle"><span>Bloom glow</span><span class="switch"><input type="checkbox" id="t-bloom" checked><span class="track"></span></span></div>
+      </div>
+
+      <div class="field">
+        <label>Orbital speed <output id="speed-out">1.0×</output></label>
+        <input type="range" id="speed-range" min="0" max="6" step="0.1" value="1">
+      </div>
+      <div class="field">
+        <label>Bloom strength <output id="bloom-out">1.00</output></label>
+        <input type="range" id="bloom-range" min="0" max="2" step="0.05" value="1">
+      </div>
+      <div class="field">
+        <label>Star brightness <output id="star-out">1.00</output></label>
+        <input type="range" id="star-range" min="0" max="2" step="0.05" value="1">
+      </div>
+
+      <button id="btn-reset" class="btn">⟲ Reset camera</button>
+    </div>
+  </aside>
+
+  <div id="info-card">
+    <div class="kicker" id="info-type"></div>
+    <h3 id="info-name"></h3>
+    <p id="info-desc"></p>
+    <dl id="info-facts"></dl>
+  </div>
+
+  <div id="tour">
+    <div class="kicker">Guided journey</div>
+    <h3 id="tour-title"></h3>
+    <p id="tour-text"></p>
+    <div class="progress"><div id="tour-progress"></div></div>
+    <div class="controls">
+      <button id="tour-prev">‹ Prev</button>
+      <span id="tour-count"></span>
+      <span class="spacer"></span>
+      <button id="tour-close">Exit</button>
+      <button id="tour-next">Next ›</button>
+    </div>
+  </div>
+
+  <div id="intro" class="show">
+    <div class="card">
+      <h1>UNIVERSE</h1>
+      <p class="sub">an interactive journey across space</p>
+      <p class="blurb">Explore the solar system, our galaxy and the scale of everything — rendered live in your browser.</p>
+      <div class="btns">
+        <button id="btn-explore" class="btn">Explore freely</button>
+        <button id="btn-guide" class="btn gold">Start guided journey</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
